@@ -1,0 +1,271 @@
+/* ---------------------------------------------------------
+   Base / inheritance demonstration
+   font-family and color are set once on <body> and inherit
+   down into every block below unless explicitly overridden
+   (see .header, which overrides both deliberately).
+--------------------------------------------------------- */
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #23282f;
+  background: #eef1f4;
+  margin: 0;
+  padding: 24px 16px 60px;
+}
+
+/* Block layout: every structural section is a block-level box
+   stacked vertically; no flex/grid used anywhere in this file. */
+.page {
+  display: block;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.page > section,
+.page > header {
+  display: block;
+  margin-bottom: 28px;
+  background: #ffffff;
+  border: 1px solid #d7dde3;
+  border-radius: 4px;
+  padding: 20px;
+}
+
+/* ---------------------------------------------------------
+   Header — explicit font-family / color / font-size required
+   by the assignment. This intentionally overrides the
+   inherited body font (cascade: a more specific rule on
+   .header wins over the inherited value from body).
+--------------------------------------------------------- */
+.header {
+  font-family: "Courier New", Courier, monospace;
+  color: #14324f;
+  font-size: 18px;
+  background: #dfeaf5;
+  border-color: #b7cfe6;
+}
+
+.header__line {
+  display: block;
+  padding: 2px 0;
+}
+
+/* pseudo-element demonstration: small marker before each header line */
+.header__line::before {
+  content: "» ";
+  color: #4d7ea8;
+}
+
+/* ---------------------------------------------------------
+   Canvas section
+--------------------------------------------------------- */
+.canvas-section {
+  text-align: center;
+}
+
+#plane {
+  border: 1px solid #b6bfc9;
+  background: #ffffff;
+}
+
+/* ---------------------------------------------------------
+   Form
+--------------------------------------------------------- */
+.field {
+  display: block;
+  margin-bottom: 16px;
+}
+
+.field__label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+/* child selector: only <input> and <select> that are direct
+   children of .field get this padding rule */
+.field > input,
+.field > select {
+  padding: 8px 10px;      /* padding specified in pixels, per requirement */
+  font-size: 15px;
+  border: 1px solid #aab4c0;
+  border-radius: 3px;
+  font-family: inherit;   /* explicit inheritance from body/page font */
+}
+
+.field > input:focus,
+.field > select:focus {
+  outline: none;
+  border-color: #4d7ea8;
+  box-shadow: 0 0 0 2px rgba(77, 126, 168, 0.25);
+}
+
+/* Y input turns red-bordered while its value is invalid */
+.field > input:invalid {
+  border-color: #c0392b;
+}
+
+.btn-group {
+  display: block;
+}
+
+.x-radio {
+  display: inline-block;
+  margin: 0 12px 6px 0;
+  cursor: pointer;
+}
+
+.x-radio input {
+  margin-right: 3px;
+}
+
+.server-info {
+  color: #4a5561;
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+
+/* legacy Lab 1 button styles (kept, unused) */
+.x-btn {
+  display: inline-block;
+  padding: 8px 12px;      /* padding in pixels */
+  margin: 0 6px 6px 0;
+  font-size: 14px;
+  font-family: inherit;
+  background: #f4f6f8;
+  border: 1px solid #aab4c0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+/* pseudo-class: hover state */
+.x-btn:hover {
+  background: #e3ecf4;
+  border-color: #4d7ea8;
+}
+
+/* pseudo-class: keyboard focus state */
+.x-btn:focus {
+  outline: 2px solid #4d7ea8;
+  outline-offset: 1px;
+}
+
+/* class selector: currently selected X button */
+.x-btn.selected {
+  background: #4d7ea8;
+  border-color: #35618a;
+  color: #ffffff;
+}
+
+.error {
+  display: block;
+  min-height: 18px;
+  color: #c0392b;
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.field--submit {
+  margin-top: 20px;
+}
+
+#submitBtn {
+  display: block;
+  padding: 10px 22px;     /* padding in pixels */
+  font-size: 15px;
+  font-family: inherit;
+  color: #ffffff;
+  background: #2f6690;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+#submitBtn:hover {
+  background: #24506f;
+}
+
+#submitBtn:active {
+  background: #1c405a;
+}
+
+/* ---------------------------------------------------------
+   Results table
+--------------------------------------------------------- */
+.results-header {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.results-title {
+  display: inline-block;
+  margin: 0;
+}
+
+.clear-btn {
+  display: inline-block;
+  float: right;
+  padding: 7px 14px;      /* padding in pixels */
+  font-size: 13px;
+  font-family: inherit;
+  color: #ffffff;
+  background: #a33a3a;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.clear-btn:hover {
+  background: #832c2c;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+/* child selector: only <th>/<td> that are direct children of
+   a <tr> inside this table get the border/padding treatment */
+.results-table tr > th,
+.results-table tr > td {
+  border: 1px solid #d7dde3;
+  padding: 8px 10px;      /* padding in pixels */
+  text-align: center;
+  font-size: 14px;
+}
+
+.results-table thead > tr {
+  background: #eef1f4;
+}
+
+/* pseudo-class: zebra striping on result rows */
+.results-table tbody > tr:nth-child(even) {
+  background: #f7f9fb;
+}
+
+.results-table tbody > tr:hover {
+  background: #e3ecf4;
+}
+
+.result-inside {
+  color: #1e7d34;
+  font-weight: bold;
+}
+
+.result-outside {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+.empty-state {
+  color: #6b7280;
+  font-size: 14px;
+}
+
+/* pseudo-class + pseudo-element combination: decorate the very
+   first results row differently, purely to demonstrate usage */
+.results-table tbody > tr:first-child > td:first-child::after {
+  content: "";
+}
+
+#plane { cursor: crosshair; }
+.canvas-hint { font-size: 13px; color: #555; margin: 6px 0 0; text-align: center; }

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лабораторная работа №2 — Проверка точки в области (FastCGI)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- Header: ФИО, группа, вариант -->
+    <header class="header">
+      <div class="header__line">ФИО: Hana Ewida</div>
+      <div class="header__line">Группа: P3215</div>
+      <div class="header__line">Вариант: № 12537</div>
+    </header>
+
+    <!-- Coordinate plane -->
+    <section class="canvas-section">
+      <canvas id="plane" width="420" height="420"></canvas>
+      <p class="canvas-hint">Нажмите на график, чтобы отправить точку с этими координатами.</p>
+    </section>
+
+    <!-- Form -->
+    <section class="form-section">
+      <form id="pointForm" novalidate>
+
+        <div class="field">
+          <span class="field__label">X:</span>
+          <div class="btn-group" id="xButtonGroup">
+            <label class="x-radio"><input type="radio" name="x" value="-4"> -4</label>
+            <label class="x-radio"><input type="radio" name="x" value="-3"> -3</label>
+            <label class="x-radio"><input type="radio" name="x" value="-2"> -2</label>
+            <label class="x-radio"><input type="radio" name="x" value="-1"> -1</label>
+            <label class="x-radio"><input type="radio" name="x" value="0"> 0</label>
+            <label class="x-radio"><input type="radio" name="x" value="1"> 1</label>
+            <label class="x-radio"><input type="radio" name="x" value="2"> 2</label>
+            <label class="x-radio"><input type="radio" name="x" value="3"> 3</label>
+            <label class="x-radio"><input type="radio" name="x" value="4"> 4</label>
+          </div>
+          <div class="error" id="xError"></div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="yInput">Y (от -3 до 3):</label>
+          <input type="text" id="yInput" name="y" inputmode="decimal" autocomplete="off">
+          <div class="error" id="yError"></div>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="rInput">R (от 1 до 4):</label>
+          <input type="text" id="rInput" name="r" inputmode="decimal" autocomplete="off" value="1">
+          <div class="error" id="rError"></div>
+        </div>
+
+        <div class="field field--submit">
+          <button type="submit" id="submitBtn">Проверить точку</button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- Results table -->
+    <section class="results-section">
+      <div class="results-header">
+        <h2 class="results-title">Результаты проверок</h2>
+        <button type="button" id="clearBtn" class="clear-btn">Очистить историю</button>
+      </div>
+      <table class="results-table" id="resultsTable">
+        <thead>
+          <tr>
+            <th>X</th>
+            <th>Y</th>
+            <th>R</th>
+            <th>Результат</th>
+            <th>Время сервера</th>
+            <th>Время работы скрипта</th>
+          </tr>
+        </thead>
+        <tbody id="resultsBody">
+          <!-- rows inserted by JS -->
+        </tbody>
+      </table>
+      <p class="server-info" id="serverInfo"></p>
+      <p class="empty-state" id="emptyState">Пока нет ни одной проверки.</p>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
